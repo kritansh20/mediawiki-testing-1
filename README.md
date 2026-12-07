@@ -39,4 +39,4 @@ export BROWSERSTACK_USERNAME=... BROWSERSTACK_ACCESS_KEY=...
 MW_SERVER=http://localhost:8081 MW_SCRIPT_PATH=/w MEDIAWIKI_USER=Admin MEDIAWIKI_PASSWORD=... npx wdio wdio.browserstack.conf.js
 ```
 
-`wdio.browserstack.conf.js` runs Chrome latest on Windows 11, starts BrowserStack Local (identifier `mediawiki-testing-1`) so the remote browser can reach the local wiki, and reports to Test Observability under project and build `mediawiki-testing-1`. Uploads go through `browser.uploadFile`, so the file tests work on remote browsers too.
+`wdio.browserstack.conf.js` runs Chrome latest on Windows 11. When `MW_SERVER` is `localhost` or `127.0.0.1` it starts BrowserStack Local (identifier `mediawiki-testing-1`) so the remote browser can reach the wiki; for a publicly reachable `MW_SERVER` (for example a tunnel URL) it connects directly, and reports to Test Observability under project and build `mediawiki-testing-1`. Uploads go through `browser.uploadFile`, so the file tests work on remote browsers too.
