@@ -86,7 +86,7 @@ class PreferencesPage extends Page {
 		await this.languageInput.waitForDisplayed();
 		await this.languageInput.setValue( name );
 		await this.languageOption( label ).waitForDisplayed();
-		await this.languageOption( label ).click();
+		await this.clickCentered( this.languageOption( label ) );
 		await browser.waitUntil( async () => await this.languageSelect.getValue() === code );
 		await browser.keys( 'Tab' );
 		await this.languageOption( label ).waitForDisplayed( { reverse: true } );
