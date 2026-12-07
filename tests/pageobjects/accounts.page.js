@@ -1,4 +1,6 @@
 import Page from 'wdio-mediawiki/Page.js';
+import CreateAccountPage from 'wdio-mediawiki/CreateAccountPage.js';
+import { waitForModuleState } from 'wdio-mediawiki/Util.js';
 
 class AccountsPage extends Page {
 	get formError() {
@@ -31,6 +33,15 @@ class AccountsPage extends Page {
 
 	get loginLink() {
 		return $( '#pt-login-2 a' );
+	}
+
+	async submitSignup( username, password ) {
+		await CreateAccountPage.open();
+		await waitForModuleState( 'mediawiki.special.createaccount', 'ready', 10000 );
+		await CreateAccountPage.username.setValue( username );
+		await CreateAccountPage.password.setValue( password );
+		await CreateAccountPage.confirmPassword.setValue( password );
+		await browser.keys( 'Enter' );
 	}
 
 	async openUserPage( username ) {

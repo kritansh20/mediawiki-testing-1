@@ -85,9 +85,22 @@ class PreferencesPage extends Page {
 		await this.open( 'personal' );
 		await this.languageInput.waitForDisplayed();
 		await this.languageInput.setValue( name );
-		await this.languageOption( label ).waitForDisplayed();
-		await this.clickCentered( this.languageOption( label ) );
-		await browser.waitUntil( async () => await this.languageSelect.getValue() === code );
+		await browser.waitUntil( async () => {
+			if ( await this.languageSelect.getValue() === code ) {
+				return true;
+			}
+			const option = this.languageOption( label );
+			if ( !await option.isDisplayed() ) {
+				await this.languageInput.click();
+				return false;
+			}
+			try {
+				await this.clickCentered( option );
+			} catch {
+				return false;
+			}
+			return await this.languageSelect.getValue() === code;
+		}, { timeoutMsg: `${ label } was never selected in the language lookup` } );
 		await browser.keys( 'Tab' );
 		await this.languageOption( label ).waitForDisplayed( { reverse: true } );
 		await this.save();

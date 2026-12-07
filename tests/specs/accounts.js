@@ -36,17 +36,17 @@ describe( 'Accounts and preferences', () => {
 		it( 'should refuse signup with a username that is already taken', async () => {
 			await apiClient.createAccount( username, password );
 
-			await CreateAccountPage.createAccount( username, getTestString() );
+			await AccountsPage.submitSignup( username, getTestString() );
 
 			await expect( AccountsPage.formError ).toHaveText( expect.stringContaining( 'Username entered already in use.' ) );
 			await expect( CreateAccountPage.heading ).toHaveText( 'Create account' );
 		} );
 
 		it( 'should refuse signup with a password that is too short or too common', async () => {
-			await CreateAccountPage.createAccount( username, 'ab1' );
+			await AccountsPage.submitSignup( username, 'ab1' );
 			await expect( AccountsPage.formError ).toHaveText( 'Passwords must be at least 8 characters.' );
 
-			await CreateAccountPage.createAccount( username, 'password' );
+			await AccountsPage.submitSignup( username, 'password' );
 			await expect( AccountsPage.formError ).toHaveText( expect.stringContaining( 'The password entered is in a list of very commonly used passwords.' ) );
 
 			await expect( CreateAccountPage.heading ).toHaveText( 'Create account' );
