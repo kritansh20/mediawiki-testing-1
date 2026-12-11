@@ -61,12 +61,12 @@ describe( 'User administration', () => {
 	it( 'should grant a group through Special:UserRights', async () => {
 		await LoginPage.loginAdmin();
 
-		await UserAdminPage.addToGroup( username, 'bot', getTestString( 'rights-' ) );
+		await UserAdminPage.addToGroup( username, 'sysop', getTestString( 'rights-' ) );
 
 		await UserAdminPage.openUserRights( username );
-		await expect( UserAdminPage.groupCheckbox( 'bot' ) ).toBeSelected();
-		await UserAdminPage.openListUsers( 'bot', username );
-		await expect( UserAdminPage.listUsersEntry( username ) ).toHaveText( expect.stringContaining( 'bot' ) );
+		await expect( UserAdminPage.groupCheckbox( 'sysop' ) ).toBeSelected();
+		await UserAdminPage.openListUsers( 'sysop', username );
+		await expect( UserAdminPage.listUsersEntry( username ) ).toHaveText( expect.stringContaining( 'administrator' ) );
 	} );
 
 	it( 'should list only members of the selected group in Special:ListUsers', async () => {
