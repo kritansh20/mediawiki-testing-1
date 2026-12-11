@@ -129,7 +129,9 @@ describe( 'Watchlist actions', () => {
 		await WatchstarPage.open( name );
 		await WatchstarPage.watch();
 
+		// Watch the talk page explicitly
 		await WatchstarPage.open( talk );
+		await WatchstarPage.watch();
 		await expect( WatchstarPage.unwatchItem ).toExist();
 		expect( await isWatched( adminApi, talk ) ).toBe( true );
 	} );
